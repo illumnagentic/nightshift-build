@@ -205,7 +205,7 @@ worker/     backend: FastAPI app, D1 schema, seed script, tests
 web/        frontend: Vite + React app
 dataset/    listings dump, D1 schema and seed, fetch/normalise/flag scripts, tests
 evidence/   per-step verification records (metadata only)
-.claude/    dev-kit rules, agents, skills, hooks, progress files
+.claude/    dev-kit settings, progress files and the Mubit skills
 ```
 
 ## API
@@ -331,12 +331,13 @@ Not blocking the build. Full text in [docs/decisions.md](docs/decisions.md).
 
 ## How we work
 
-The repo uses a Claude Code dev kit in `.claude/` ([.claude/CLAUDE.md](.claude/CLAUDE.md)).
+The repo uses the `devkit` Claude Code plugin. To install it, see
+[.claude/README.md](.claude/README.md).
 
 - One feature branch and one progress file per feature (`.claude/progress/<slug>.md`),
   rebased on `main` often, merged by squash PR.
 - Commit and PR titles: `type(scope): message`, title only, no body, no attribution.
-  Commits go through `.claude/scripts/safe-commit.sh`; hooks block anything else. After
-  cloning, install the git hook as described in [.claude/README.md](.claude/README.md).
+  In Claude Code, commits go through the plugin's `safe-commit.sh`; hooks block anything
+  else.
 - Evidence for each step goes in `evidence/`, metadata only.
 - Secrets in `.env` and `.dev.vars`, gitignored.
