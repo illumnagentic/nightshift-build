@@ -1,19 +1,17 @@
 # Dev kit setup after cloning
 
-The Claude Code rules and hooks in this folder come with the clone. The git-level
-commit guard does not, because git never copies hooks into a clone. Install it once, from the repo root:
+The rules, agents, skills and hooks come from the `devkit` Claude Code plugin, not from
+this folder. Install it once per machine, then restart Claude Code. You need access to the
+private `zsolt-wvdrppr/claude-governor` repository.
 
 ```bash
-# If you already have a pre-commit hook, keep it: the guard runs it after its own check.
-[ -e .git/hooks/pre-commit ] && mv .git/hooks/pre-commit .git/hooks/pre-commit.kit-chained
-cp .claude/hooks/pre-commit-guard.sh .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit
+claude plugin marketplace add zsolt-wvdrppr/claude-governor
+claude plugin install devkit@claude-governor --scope user
 ```
 
-By default it only blocks commits made from inside a Claude Code session that bypass
-`.claude/scripts/safe-commit.sh`. Your own commits pass through. See the header of
-`.claude/hooks/pre-commit-guard.sh` for modes and overrides.
+At the start of each session the plugin installs or repairs the git pre-commit guard. By
+default the guard only blocks commits made inside a Claude Code session that bypass the
+plugin's `safe-commit.sh`. Your own commits pass through.
 
-For the three modes (step, feature, auto), see `.claude/MODES_SETUP.md`. It covers
-setting them up on another machine and updating the kit. Every machine starts in step
-mode.
+This folder keeps what belongs to the repo: `kit-config.md` (settings for the plugin),
+`progress/`, `template-feedback.md` and the Mubit skills.

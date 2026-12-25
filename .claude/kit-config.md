@@ -52,7 +52,7 @@ Leave blank if the repo has none. Never invent one.
 
 ## Full automation
 
-Read in feature and auto mode (`.claude/scripts/kit-mode.sh status`). Step mode, the
+Read in feature and auto mode (`kit-mode.sh status`). Step mode, the
 default, ignores this section, except that `kit-escalate-check.sh` uses Escalate paths
 and Approved dependencies to flag concerns before a step commit.
 
@@ -67,7 +67,7 @@ and Approved dependencies to flag concerns before a step commit.
 
 ### Escalation
 
-The mechanical triggers are checked by `.claude/scripts/kit-escalate-check.sh`; the
+The mechanical triggers are checked by `kit-escalate-check.sh`; the
 arbiter judges the rest.
 
 - **Approved dependencies**: `fastapi`, `google-genai`, `pytest`
